@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Security System — Project Scoping | Smart AI Solutions</title>
+<meta name="description" content="Scoping questionnaire for the AI security camera system. Helps us quote accurately and build the right thing.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-primary:#ffffff; --bg-secondary:#f3f4f6; --bg-tertiary:#e5e7eb;
+  --bg-card:#ffffff; --bg-card-hover:#f9fafb;
+  --text-primary:#111827; --text-secondary:#4b5563; --text-tertiary:#6b7280; --text-muted:#9ca3af;
+  --accent-cyan:#0891b2; --accent-purple:#7c3aed;
+  --accent-cyan-light:#06b6d4; --accent-purple-light:#8b5cf6;
+  --border-primary:#e5e7eb; --border-secondary:#d1d5db;
+  --blocker:#b45309; --blocker-bg:#fffbeb; --blocker-bd:#fcd34d;
+  --shadow-md:0 4px 6px -1px rgb(0 0 0 / .1);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg-primary:#0a0f1c; --bg-secondary:#111827; --bg-tertiary:#1f2937;
+    --bg-card:#111827; --bg-card-hover:#1f2937;
+    --text-primary:#ffffff; --text-secondary:#d1d5db; --text-tertiary:#9ca3af; --text-muted:#6b7280;
+    --accent-cyan:#06b6d4; --accent-purple:#8b5cf6;
+    --accent-cyan-light:#22d3ee; --accent-purple-light:#a78bfa;
+    --border-primary:#1f2937; --border-secondary:#374151;
+    --blocker:#fcd34d; --blocker-bg:#241c10; --blocker-bd:#6b5320;
+    --shadow-md:0 4px 6px -1px rgb(0 0 0 / .4);
+  }
+}
+:root[data-theme="dark"]{
+  --bg-primary:#0a0f1c; --bg-secondary:#111827; --bg-tertiary:#1f2937;
+  --bg-card:#111827; --bg-card-hover:#1f2937;
+  --text-primary:#ffffff; --text-secondary:#d1d5db; --text-tertiary:#9ca3af; --text-muted:#6b7280;
+  --accent-cyan:#06b6d4; --accent-purple:#8b5cf6;
+  --accent-cyan-light:#22d3ee; --accent-purple-light:#a78bfa;
+  --border-primary:#1f2937; --border-secondary:#374151;
+  --blocker:#fcd34d; --blocker-bg:#241c10; --blocker-bd:#6b5320;
+  --shadow-md:0 4px 6px -1px rgb(0 0 0 / .4);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-primary);color:var(--text-primary);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.gradient-bg{background:linear-gradient(135deg,var(--accent-cyan),var(--accent-purple))}
+.gradient-text{background:linear-gradient(135deg,var(--accent-cyan),var(--accent-purple));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+
+header{background:var(--bg-secondary);border-bottom:1px solid var(--border-primary);
+  position:sticky;top:0;z-index:50}
+.nav{max-width:56rem;margin:0 auto;padding:.75rem 1.25rem;display:flex;align-items:center;
+  justify-content:space-between;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--text-primary)}
+.orb{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:1rem}
+.brandname{font-weight:700;font-size:1.05rem}
+.themebtn{background:var(--bg-tertiary);border:1px solid var(--border-secondary);color:var(--text-secondary);
+  border-radius:8px;padding:.4rem .7rem;cursor:pointer;font-size:.85rem;font-family:inherit}
+.progwrap{height:4px;background:var(--bg-tertiary)}
+#prog{height:100%;width:0;background:linear-gradient(90deg,var(--accent-cyan),var(--accent-purple));transition:width .25s}
+
+main{max-width:56rem;margin:0 auto;padding:2rem 1.25rem 6rem}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.15;margin:0 0 .4rem;letter-spacing:-.02em}
+.sub{color:var(--text-secondary);margin:0 0 1.5rem;font-size:1.02rem}
+.intro{background:var(--bg-secondary);border:1px solid var(--border-primary);border-radius:12px;
+  padding:1.1rem 1.25rem;margin-bottom:2rem}
+.intro p{margin:.4rem 0;color:var(--text-secondary);font-size:.94rem}
+.intro strong{color:var(--text-primary)}
+.savebar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.85rem;
+  color:var(--text-tertiary);margin-top:.9rem}
+.savebar button{background:none;border:1px solid var(--border-secondary);color:var(--text-secondary);
+  border-radius:6px;padding:.3rem .6rem;cursor:pointer;font-size:.8rem;font-family:inherit}
+
+fieldset{border:1px solid var(--border-primary);border-radius:14px;background:var(--bg-card);
+  margin:0 0 1.75rem;padding:1.4rem 1.35rem 1.6rem}
+legend{font-weight:700;font-size:1.12rem;padding:0 .5rem;display:flex;align-items:center;gap:.5rem}
+.sectag{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:.16rem .45rem;border-radius:5px}
+.tag-block{background:var(--blocker-bg);color:var(--blocker);border:1px solid var(--blocker-bd)}
+.tag-cost{background:var(--bg-tertiary);color:var(--text-tertiary);border:1px solid var(--border-secondary)}
+.why{color:var(--text-tertiary);font-size:.87rem;font-style:italic;margin:.2rem 0 1.2rem;
+  padding-left:.7rem;border-left:2px solid var(--border-secondary)}
+
+.q{margin:0 0 1.5rem;padding-bottom:1.3rem;border-bottom:1px dashed var(--border-primary)}
+.q:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.qlabel{display:block;font-weight:600;margin-bottom:.15rem;font-size:.97rem}
+.qnum{color:var(--accent-cyan);font-weight:700;margin-right:.35rem}
+.hint{color:var(--text-tertiary);font-size:.85rem;margin:.15rem 0 .6rem}
+.req{color:#dc2626;font-weight:700}
+:root[data-theme="dark"] .req,
+:root:not([data-theme="light"]) .req{color:#f87171}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .req{color:#dc2626}}
+
+input[type=text],input[type=email],input[type=number],input[type=tel],input[type=date],select,textarea{
+  width:100%;padding:.6rem .75rem;border:1px solid var(--border-secondary);border-radius:9px;
+  background:var(--bg-primary);color:var(--text-primary);font-family:inherit;font-size:.95rem}
+textarea{min-height:5.5rem;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-cyan);outline-offset:1px;border-color:transparent}
+
+.opts{display:flex;flex-direction:column;gap:.45rem;margin-top:.5rem}
+.opts.inline{flex-direction:row;flex-wrap:wrap;gap:.5rem}
+.opt{display:flex;align-items:flex-start;gap:.6rem;padding:.55rem .75rem;border:1px solid var(--border-primary);
+  border-radius:9px;cursor:pointer;background:var(--bg-primary);transition:border-color .15s,background .15s}
+.opt:hover{background:var(--bg-card-hover);border-color:var(--border-secondary)}
+.opt input{margin:.22rem 0 0;accent-color:var(--accent-purple);flex-shrink:0;width:auto}
+.opt span{font-size:.93rem;color:var(--text-secondary)}
+.opts.inline .opt{flex:0 1 auto}
+.opt:has(input:checked){border-color:var(--accent-purple);background:var(--bg-card-hover)}
+.opt:has(input:checked) span{color:var(--text-primary);font-weight:500}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem}
+.callout{background:var(--blocker-bg);border:1px solid var(--blocker-bd);color:var(--blocker);
+  border-radius:10px;padding:.85rem 1rem;font-size:.9rem;margin:.4rem 0 1.3rem}
+.callout b{font-weight:700}
+.answer{background:var(--bg-secondary);border-left:3px solid var(--accent-cyan);border-radius:0 10px 10px 0;
+  padding:.85rem 1rem;font-size:.9rem;margin:.4rem 0 1.3rem;color:var(--text-secondary)}
+.answer b{color:var(--text-primary)}
+
+.submitwrap{position:sticky;bottom:0;background:var(--bg-secondary);border-top:1px solid var(--border-primary);
+  padding:1rem 1.25rem;margin:0 -1.25rem -6rem;display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;justify-content:space-between}
+button.submit{border:0;color:#fff;font-weight:600;font-size:1rem;padding:.8rem 1.9rem;border-radius:10px;
+  cursor:pointer;font-family:inherit}
+button.submit:hover{opacity:.92}
+.submitnote{color:var(--text-tertiary);font-size:.85rem;flex:1 1 14rem}
+footer{border-top:1px solid var(--border-primary);padding:1.5rem 1.25rem;text-align:center;
+  color:var(--text-muted);font-size:.83rem}
+footer a{color:var(--text-tertiary)}
+@media (max-width:520px){
+  .brandname{display:none}
+  fieldset{padding:1.1rem .9rem 1.2rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="https://smartaisolutions.co.za">
+      <span class="orb gradient-bg">AI</span>
+      <span class="brandname">Smart AI Solutions</span>
+    </a>
+    <button class="themebtn" id="themebtn" type="button">🌓 Theme</button>
+  </div>
+  <div class="progwrap"><div id="prog"></div></div>
+</header>
+
+<main>
+  <h1>AI Security System — <span class="gradient-text">Project Scoping</span></h1>
+  <p class="sub">So we can quote accurately and build the right thing the first time.</p>
+
+  <div class="intro">
+    <p><strong>This takes about 15 minutes.</strong> Nothing here is a test — where you don't
+    know, choose <strong>"Don't know"</strong>. That is genuinely useful to us; a blank is not.</p>
+    <p>Only your name and email are required. Everything else is optional, so send it back
+    even if half-finished — we would rather start from partial answers than assumptions.</p>
+    <p>Sections marked <span class="sectag tag-block">Blocker</span> stop us writing code until
+    answered. Sections marked <span class="sectag tag-cost">Shapes cost</span> change the price
+    rather than the build.</p>
+    <div class="savebar">
+      <span id="savestate">✓ Your answers save automatically in this browser</span>
+      <button type="button" id="clearbtn">Clear saved answers</button>
+    </div>
+  </div>
+
+  <form action="https://formsubmit.co/loxly@lbtec.co.za" method="POST" id="qform">
+    <input type="hidden" name="_subject" value="AI Security System — Scoping Questionnaire submitted">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://loxlyatkinson.github.io/client-scoping-questionnaire/thanks.html">
+    <input type="text" name="_honey" style="display:none">
+
+    <!-- ============ CONTACT ============ -->
+    <fieldset>
+      <legend>Your details</legend>
+      <div class="grid2">
+        <div class="q" style="border:0;padding:0;margin:0">
+          <label class="qlabel" for="cname">Your name <span class="req">*</span></label>
+          <input type="text" id="cname" name="00 Contact name" required autocomplete="name">
+        </div>
+        <div class="q" style="border:0;padding:0;margin:0">
+          <label class="qlabel" for="cemail">Your email <span class="req">*</span></label>
+          <input type="email" id="cemail" name="01 Contact email" required autocomplete="email">
+        </div>
+        <div class="q" style="border:0;padding:0;margin:0">
+          <label class="qlabel" for="cphone">Phone / WhatsApp</label>
+          <input type="tel" id="cphone" name="02 Contact phone" autocomplete="tel" placeholder="+27 …">
+        </div>
+        <div class="q" style="border:0;padding:0;margin:0">
+          <label class="qlabel" for="ccompany">Company</label>
+          <input type="text" id="ccompany" name="03 Company">
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ============ A. SITE ============ -->
+    <fieldset>
+      <legend>A. The site <span class="sectag tag-block">Blocker</span></legend>
+      <p class="why">Everything below — cost, hardware, accuracy — scales off these numbers.</p>
+
+      <div class="q">
+        <label class="qlabel" for="q1"><span class="qnum">1.</span>How many properties in the <b>first</b> installation?</label>
+        <input type="number" id="q1" name="A1 Properties in first install" min="1" placeholder="e.g. 10">
+      </div>
+
+      <div class="q">
+        <label class="qlabel" for="q2"><span class="qnum">2.</span>How many cameras per property?</label>
+        <p class="hint">A typical figure is fine — we don't need it exact.</p>
+        <input type="number" id="q2" name="A2 Cameras per property" min="1" placeholder="e.g. 6">
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">3.</span>What type of property?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="A3 Property type" value="Freestanding house"><span>Freestanding house</span></label>
+          <label class="opt"><input type="radio" name="A3 Property type" value="Townhouse complex / estate"><span>Townhouse complex or estate</span></label>
+          <label class="opt"><input type="radio" name="A3 Property type" value="Farm / smallholding"><span>Farm or smallholding</span></label>
+          <label class="opt"><input type="radio" name="A3 Property type" value="Business premises"><span>Business premises</span></label>
+          <label class="opt"><input type="radio" name="A3 Property type" value="Mixed"><span>A mix of the above</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">4.</span>Roughly how big is a typical property?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="A4 Property size" value="Under 500 m2"><span>Under 500 m² (standard suburban stand)</span></label>
+          <label class="opt"><input type="radio" name="A4 Property size" value="500-2000 m2"><span>500 – 2 000 m²</span></label>
+          <label class="opt"><input type="radio" name="A4 Property size" value="2000 m2 - 1 hectare"><span>2 000 m² – 1 hectare</span></label>
+          <label class="opt"><input type="radio" name="A4 Property size" value="Over 1 hectare"><span>Over 1 hectare</span></label>
+          <label class="opt"><input type="radio" name="A4 Property size" value="Don't know"><span>Don't know</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="qlabel" for="q5"><span class="qnum">5.</span>How many entry points must a person pass through to get in?</label>
+        <input type="number" id="q5" name="A5 Entry points" min="0" placeholder="e.g. 2">
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">6.</span>What perimeter security already exists?</span>
+        <p class="hint">Tick all that apply.</p>
+        <div class="opts inline">
+          <label class="opt"><input type="checkbox" name="A6 Existing perimeter" value="Wall / fence"><span>Wall or fence</span></label>
+          <label class="opt"><input type="checkbox" name="A6 Existing perimeter" value="Electric fence"><span>Electric fence</span></label>
+          <label class="opt"><input type="checkbox" name="A6 Existing perimeter" value="Beams"><span>Beams</span></label>
+          <label class="opt"><input type="checkbox" name="A6 Existing perimeter" value="Gate motor / intercom"><span>Gate motor / intercom</span></label>
+          <label class="opt"><input type="checkbox" name="A6 Existing perimeter" value="Alarm system"><span>Alarm system</span></label>
+          <label class="opt"><input type="checkbox" name="A6 Existing perimeter" value="None"><span>None</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ============ B. CAMERAS ============ -->
+    <fieldset>
+      <legend>B. Your existing cameras <span class="sectag tag-block">Blocker</span></legend>
+      <p class="why">Your brief says the system must "override the existing camera software".
+      Whether that is a weekend or three months depends entirely on this section — it is the
+      single biggest technical risk in the project.</p>
+
+      <div class="answer">
+        <b>Straight answer first:</b> we cannot literally replace the camera manufacturer's
+        firmware. What we do is read each camera's video stream and run our own detection
+        alongside it, then take over the alerting. To you it behaves exactly as "overriding" —
+        same result, different method. If a camera is analogue-only or has streaming locked
+        down, that camera has to be swapped.
+      </div>
+
+      <div class="q">
+        <label class="qlabel" for="q7"><span class="qnum">7.</span>What brand are the cameras?</label>
+        <select id="q7" name="B7 Camera brand">
+          <option value="">Select…</option>
+          <option>Hikvision</option><option>Dahua</option><option>Uniview</option>
+          <option>Ezviz</option><option>Axis</option><option>Bosch</option>
+          <option>Mixed brands</option><option>Other</option><option>Don't know</option>
+        </select>
+      </div>
+
+      <div class="q">
+        <label class="qlabel" for="q8"><span class="qnum">8.</span>Is there a DVR or NVR box? Brand and model if you know it.</label>
+        <input type="text" id="q8" name="B8 DVR NVR make and model" placeholder="e.g. Hikvision DS-7608 — or 'don't know'">
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">9.</span>Do the cameras support RTSP streaming?</span>
+        <p class="hint">If unsure, ask your installer: <i>"Can I get an RTSP URL for each camera?"</i>
+        This is the most important question on the page.</p>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="B9 RTSP support" value="Yes"><span>Yes</span></label>
+          <label class="opt"><input type="radio" name="B9 RTSP support" value="No"><span>No</span></label>
+          <label class="opt"><input type="radio" name="B9 RTSP support" value="Don't know"><span>Don't know</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">10.</span>Are the cameras IP (network) or analogue (coax)?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="B10 Camera type" value="IP / network"><span>IP / network</span></label>
+          <label class="opt"><input type="radio" name="B10 Camera type" value="Analogue / coax"><span>Analogue / coax</span></label>
+          <label class="opt"><input type="radio" name="B10 Camera type" value="Mixed"><span>Mixed</span></label>
+          <label class="opt"><input type="radio" name="B10 Camera type" value="Don't know"><span>Don't know</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="qlabel" for="q11"><span class="qnum">11.</span>What resolution are the cameras?</label>
+        <select id="q11" name="B11 Camera resolution">
+          <option value="">Select…</option>
+          <option>720p</option><option>1080p</option><option>4MP</option>
+          <option>5MP</option><option>4K / 8MP</option><option>Mixed</option><option>Don't know</option>
+        </select>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">12.</span>What internet is at the property?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="B12 Internet" value="Fibre"><span>Fibre</span></label>
+          <label class="opt"><input type="radio" name="B12 Internet" value="LTE / mobile"><span>LTE / mobile</span></label>
+          <label class="opt"><input type="radio" name="B12 Internet" value="ADSL"><span>ADSL</span></label>
+          <label class="opt"><input type="radio" name="B12 Internet" value="None"><span>None</span></label>
+          <label class="opt"><input type="radio" name="B12 Internet" value="Varies by site"><span>Varies by site</span></label>
+          <label class="opt"><input type="radio" name="B12 Internet" value="Don't know"><span>Don't know</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">13.</span>Is there space and power in the rack or cupboard for a small computer box?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="B13 Space and power" value="Yes"><span>Yes</span></label>
+          <label class="opt"><input type="radio" name="B13 Space and power" value="No"><span>No</span></label>
+          <label class="opt"><input type="radio" name="B13 Space and power" value="Don't know"><span>Don't know</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="qlabel" for="q14"><span class="qnum">14.</span>Who installed the system, and will they give us access?</label>
+        <input type="text" id="q14" name="B14 Installer and access" placeholder="Installer name — and yes/no/unsure on access">
+      </div>
+    </fieldset>
+
+    <!-- ============ C. ENROLMENT ============ -->
+    <fieldset>
+      <legend>C. How people get onto the system <span class="sectag tag-block">Blocker</span></legend>
+      <p class="why">This answers your question 9 — "how will people activate themselves onto
+      the system, ensuring they self-register".</p>
+
+      <div class="answer">
+        <b>Our answer:</b> self-registration is possible — a WhatsApp or web link where someone
+        submits a few photos of their face, which an admin then approves. The security question
+        is <b>who is allowed to approve</b>. If a resident can approve themselves, so can an
+        intruder. We recommend: resident submits, <b>owner or security company approves</b>.
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">15.</span>Do you agree with resident-submits / owner-approves?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="C15 Enrolment flow" value="Yes, agreed"><span>Yes — that works</span></label>
+          <label class="opt"><input type="radio" name="C15 Enrolment flow" value="No, want different flow"><span>No — I want a different flow (describe in Q19 notes)</span></label>
+          <label class="opt"><input type="radio" name="C15 Enrolment flow" value="Not sure"><span>Not sure — advise us</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">16.</span>Who approves a new person?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="checkbox" name="C16 Approver" value="Homeowner"><span>The homeowner</span></label>
+          <label class="opt"><input type="checkbox" name="C16 Approver" value="Security company"><span>The security company</span></label>
+          <label class="opt"><input type="checkbox" name="C16 Approver" value="Both must approve"><span>Both must approve</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="qlabel" for="q17"><span class="qnum">17.</span>How many people per property need enrolling?</label>
+        <p class="hint">Family, domestic staff, gardener, regular visitors.</p>
+        <input type="number" id="q17" name="C17 People per property" min="1" placeholder="e.g. 6">
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">18.</span>What about a visitor who is there for one afternoon?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="C18 Visitors" value="Temporary enrolment with expiry"><span>Temporary enrolment that expires automatically</span></label>
+          <label class="opt"><input type="radio" name="C18 Visitors" value="Just accept the alert"><span>Just accept the alert — owner ignores it</span></label>
+          <label class="opt"><input type="radio" name="C18 Visitors" value="Owner mutes system while visitor present"><span>Owner mutes the system while they're there</span></label>
+          <label class="opt"><input type="radio" name="C18 Visitors" value="Don't know"><span>Don't know</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="qlabel" for="q19"><span class="qnum">19.</span>When someone leaves permanently — staff resigns, tenant moves out — who removes them?</label>
+        <textarea id="q19" name="C19 Removal process" placeholder="Who is responsible, and how quickly must it happen?"></textarea>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">20.</span>Do children need enrolling?</span>
+        <p class="hint">Face recognition on minors carries extra legal weight — see Section J.</p>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="C20 Children enrolled" value="Yes"><span>Yes</span></label>
+          <label class="opt"><input type="radio" name="C20 Children enrolled" value="No"><span>No</span></label>
+          <label class="opt"><input type="radio" name="C20 Children enrolled" value="Undecided"><span>Undecided</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ============ D. RECOGNITION ============ -->
+    <fieldset>
+      <legend>D. What counts as "recognised" <span class="sectag tag-cost">Shapes cost</span></legend>
+      <p class="why">Your requirement 1 lists faces, vehicles and family members. Each is a
+      separate detection system with its own accuracy and cost.</p>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">21.</span>Where must face recognition actually work?</span>
+        <p class="hint">Tick all that apply. Front door at 2m in daylight is easy; driveway at
+        20m at night is hard and may need better cameras.</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="D21 Face scenarios" value="Front door, close, daylight"><span>Front door, close up, daylight</span></label>
+          <label class="opt"><input type="checkbox" name="D21 Face scenarios" value="Front door, close, night"><span>Front door, close up, at night</span></label>
+          <label class="opt"><input type="checkbox" name="D21 Face scenarios" value="Driveway 10-20m, daylight"><span>Driveway, 10–20 m, daylight</span></label>
+          <label class="opt"><input type="checkbox" name="D21 Face scenarios" value="Driveway 10-20m, night"><span>Driveway, 10–20 m, at night</span></label>
+          <label class="opt"><input type="checkbox" name="D21 Face scenarios" value="Perimeter over 20m"><span>Perimeter, over 20 m away</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">22.</span>For vehicles — what should be recognised?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="D22 Vehicle recognition" value="Number plate (ANPR)"><span>The number plate — more reliable, costs more</span></label>
+          <label class="opt"><input type="radio" name="D22 Vehicle recognition" value="Appearance (colour/shape)"><span>The car's appearance, colour and shape — cheaper, less certain</span></label>
+          <label class="opt"><input type="radio" name="D22 Vehicle recognition" value="Both"><span>Both</span></label>
+          <label class="opt"><input type="radio" name="D22 Vehicle recognition" value="Vehicles not needed"><span>Vehicles aren't needed after all</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="qlabel" for="q23"><span class="qnum">23.</span>How many vehicles per property?</label>
+        <input type="number" id="q23" name="D23 Vehicles per property" min="0" placeholder="e.g. 3">
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">24.</span>Must it work at night, and do the cameras have infrared?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="D24 Night and IR" value="Yes night, cameras have IR"><span>Yes it must work at night — cameras have IR</span></label>
+          <label class="opt"><input type="radio" name="D24 Night and IR" value="Yes night, no IR / unsure"><span>Yes at night — no IR, or I'm not sure</span></label>
+          <label class="opt"><input type="radio" name="D24 Night and IR" value="Daytime only is fine"><span>Daytime only is fine</span></label>
+          <label class="opt"><input type="radio" name="D24 Night and IR" value="Don't know"><span>Don't know</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">25.</span>What about someone recognised but wearing a cap, hoodie or mask?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="D25 Face covered" value="Treat as unknown and alarm"><span>Treat as unknown and alarm — safest</span></label>
+          <label class="opt"><input type="radio" name="D25 Face covered" value="Try to recognise by body/gait"><span>Try to recognise them another way first</span></label>
+          <label class="opt"><input type="radio" name="D25 Face covered" value="Silent alert only"><span>Silent alert, no siren</span></label>
+          <label class="opt"><input type="radio" name="D25 Face covered" value="Don't know"><span>Don't know</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">26.</span>Delivery drivers, couriers, meter readers?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="D26 Deliveries" value="Alert every time"><span>Alert every time — they are strangers</span></label>
+          <label class="opt"><input type="radio" name="D26 Deliveries" value="Silent log during business hours"><span>Log quietly during business hours, alarm after hours</span></label>
+          <label class="opt"><input type="radio" name="D26 Deliveries" value="Only alert if they pass the gate"><span>Only alert if they come past the gate</span></label>
+          <label class="opt"><input type="radio" name="D26 Deliveries" value="Undecided"><span>Undecided</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ============ E. ARMED ============ -->
+    <fieldset>
+      <legend>E. Armed while the owner is home <span class="sectag tag-block">Blocker</span></legend>
+      <p class="why">Your requirement 2 is the hardest thing in the brief and the most valuable.
+      It is also where a mistake means either a false alarm at 2 a.m. or a real intruder ignored.</p>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">27.</span>Owner is recognised in the garden <b>and</b> an unknown person is behind them. What should happen?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="E27 Owner plus stranger" value="Full alarm"><span>Full alarm — an unknown person is an unknown person</span></label>
+          <label class="opt"><input type="radio" name="E27 Owner plus stranger" value="Silent alert to owner only"><span>Silent alert to the owner only, no siren</span></label>
+          <label class="opt"><input type="radio" name="E27 Owner plus stranger" value="Stay quiet, owner is present"><span>Stay quiet — the owner is right there</span></label>
+          <label class="opt"><input type="radio" name="E27 Owner plus stranger" value="Don't know"><span>Don't know — advise us</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">28.</span>Recognition <b>fails</b> on the owner — bad light, back turned. Then what?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="E28 Recognition fails" value="Alarm immediately"><span>Alarm immediately</span></label>
+          <label class="opt"><input type="radio" name="E28 Recognition fails" value="Wait and retry, then alarm"><span>Wait a few seconds, retry, then alarm</span></label>
+          <label class="opt"><input type="radio" name="E28 Recognition fails" value="Silent alert, no siren"><span>Silent alert to the phone, no siren</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">29.</span>How long should the grace period be before an unrecognised face triggers the alarm?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="E29 Grace period" value="None - immediate"><span>None — immediate</span></label>
+          <label class="opt"><input type="radio" name="E29 Grace period" value="5 seconds"><span>5 seconds</span></label>
+          <label class="opt"><input type="radio" name="E29 Grace period" value="10 seconds"><span>10 seconds</span></label>
+          <label class="opt"><input type="radio" name="E29 Grace period" value="30 seconds"><span>30 seconds</span></label>
+          <label class="opt"><input type="radio" name="E29 Grace period" value="Don't know"><span>Don't know</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">30.</span>Should there be a manual override — disarm from a phone?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="E30 Manual override" value="Yes"><span>Yes</span></label>
+          <label class="opt"><input type="radio" name="E30 Manual override" value="No"><span>No</span></label>
+          <label class="opt"><input type="radio" name="E30 Manual override" value="Owner only, not residents"><span>Owner only, not other residents</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">31.</span>Different rules by time of day?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="E31 Time rules" value="Yes - relaxed daytime, strict overnight"><span>Yes — relaxed during the day, strict overnight</span></label>
+          <label class="opt"><input type="radio" name="E31 Time rules" value="No - same rules always"><span>No — same rules around the clock</span></label>
+          <label class="opt"><input type="radio" name="E31 Time rules" value="Don't know"><span>Don't know</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ============ F. FALSE ALARMS ============ -->
+    <fieldset>
+      <legend>F. False alarms <span class="sectag tag-block">Blocker</span></legend>
+      <p class="why">Requirements 4, 5 and 7. False alarms are what kill these systems in the
+      field — after the third 3 a.m. baboon, people switch them off. There is a real trade-off:
+      fewer false alarms means slightly more chance of missing a real one. We need your
+      tolerance so we can set the threshold.</p>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">32.</span>How many false alarms per week would make you switch it off?</span>
+        <p class="hint">Be honest — a generous answer here produces a worse system.</p>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="F32 False alarm tolerance" value="1 per week"><span>1</span></label>
+          <label class="opt"><input type="radio" name="F32 False alarm tolerance" value="2-3 per week"><span>2–3</span></label>
+          <label class="opt"><input type="radio" name="F32 False alarm tolerance" value="4-10 per week"><span>4–10</span></label>
+          <label class="opt"><input type="radio" name="F32 False alarm tolerance" value="More than 10 per week"><span>More than 10</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">33.</span>Which is worse — a false alarm, or a missed intruder?</span>
+        <p class="hint">You must pick one. This single answer sets the detection threshold for
+        the whole system.</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="F33 Worse outcome" value="Missed intruder is worse"><span>A missed intruder is worse — I'll tolerate false alarms</span></label>
+          <label class="opt"><input type="radio" name="F33 Worse outcome" value="False alarm is worse"><span>A false alarm is worse — I'd rather it stayed quiet</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">34.</span>What sets off your current system?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="checkbox" name="F34 Current false triggers" value="Dogs/cats"><span>Dogs / cats</span></label>
+          <label class="opt"><input type="checkbox" name="F34 Current false triggers" value="Monkeys/baboons"><span>Monkeys / baboons</span></label>
+          <label class="opt"><input type="checkbox" name="F34 Current false triggers" value="Birds"><span>Birds</span></label>
+          <label class="opt"><input type="checkbox" name="F34 Current false triggers" value="Tree branches/wind"><span>Tree branches / wind</span></label>
+          <label class="opt"><input type="checkbox" name="F34 Current false triggers" value="Rain/weather"><span>Rain / weather</span></label>
+          <label class="opt"><input type="checkbox" name="F34 Current false triggers" value="Light changes/shadows"><span>Light changes / shadows</span></label>
+          <label class="opt"><input type="checkbox" name="F34 Current false triggers" value="Insects on lens"><span>Insects on the lens</span></label>
+          <label class="opt"><input type="checkbox" name="F34 Current false triggers" value="Nothing - no system yet"><span>Nothing — no system yet</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">35.</span>How often are baboons or monkeys actually a problem at these sites?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="F35 Primate frequency" value="Daily"><span>Daily</span></label>
+          <label class="opt"><input type="radio" name="F35 Primate frequency" value="Weekly"><span>Weekly</span></label>
+          <label class="opt"><input type="radio" name="F35 Primate frequency" value="Occasionally"><span>Occasionally</span></label>
+          <label class="opt"><input type="radio" name="F35 Primate frequency" value="Never"><span>Never</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">36.</span>Do you want a "suspicious but not certain" tier — logged for review, no siren?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="F36 Suspicious tier" value="Yes"><span>Yes, useful</span></label>
+          <label class="opt"><input type="radio" name="F36 Suspicious tier" value="No - too complicated"><span>No — keep it simple</span></label>
+          <label class="opt"><input type="radio" name="F36 Suspicious tier" value="Don't know"><span>Don't know</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ============ G. ALERTS ============ -->
+    <fieldset>
+      <legend>G. The alert itself <span class="sectag tag-cost">Shapes cost</span></legend>
+      <p class="why">Your requirement 3. WhatsApp delivery carries real per-message costs and
+      rules — see the note below.</p>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">37.</span>Who receives the alert?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="checkbox" name="G37 Alert recipients" value="Owner"><span>Owner</span></label>
+          <label class="opt"><input type="checkbox" name="G37 Alert recipients" value="Spouse/partner"><span>Spouse / partner</span></label>
+          <label class="opt"><input type="checkbox" name="G37 Alert recipients" value="Security company control room"><span>Security company control room</span></label>
+          <label class="opt"><input type="checkbox" name="G37 Alert recipients" value="Guard on duty"><span>Guard on duty</span></label>
+          <label class="opt"><input type="checkbox" name="G37 Alert recipients" value="Neighbour / WhatsApp group"><span>Neighbour or WhatsApp group</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">38.</span>How does the security company want alerts?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="G38 Security company delivery" value="WhatsApp"><span>WhatsApp, same as the owner</span></label>
+          <label class="opt"><input type="radio" name="G38 Security company delivery" value="Into their own control-room software"><span>Pushed into their own control-room software</span></label>
+          <label class="opt"><input type="radio" name="G38 Security company delivery" value="Both"><span>Both</span></label>
+          <label class="opt"><input type="radio" name="G38 Security company delivery" value="Don't know - need to ask them"><span>Don't know — we need to ask them</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">39.</span>What must the alert contain?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="checkbox" name="G39 Alert contents" value="Photo of the person"><span>Photo of the person</span></label>
+          <label class="opt"><input type="checkbox" name="G39 Alert contents" value="Short video clip"><span>Short video clip</span></label>
+          <label class="opt"><input type="checkbox" name="G39 Alert contents" value="Camera name/location"><span>Camera name / location</span></label>
+          <label class="opt"><input type="checkbox" name="G39 Alert contents" value="Time and date"><span>Time and date</span></label>
+          <label class="opt"><input type="checkbox" name="G39 Alert contents" value="Plain description"><span>Plain description ("unknown person at front gate")</span></label>
+          <label class="opt"><input type="checkbox" name="G39 Alert contents" value="Live view link"><span>A link to live view</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">40.</span>How fast must the alert reach the phone?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="G40 Response time" value="Under 5 seconds"><span>Under 5 s</span></label>
+          <label class="opt"><input type="radio" name="G40 Response time" value="Under 15 seconds"><span>Under 15 s</span></label>
+          <label class="opt"><input type="radio" name="G40 Response time" value="Under 30 seconds"><span>Under 30 s</span></label>
+          <label class="opt"><input type="radio" name="G40 Response time" value="Under a minute is fine"><span>Under a minute is fine</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">41.</span>When does the physical siren fire?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="G41 Siren timing" value="Same time as the alert"><span>At the same time as the alert</span></label>
+          <label class="opt"><input type="radio" name="G41 Siren timing" value="Only after a human confirms"><span>Only after a human looks at the photo and confirms</span></label>
+          <label class="opt"><input type="radio" name="G41 Siren timing" value="No siren at all"><span>No siren at all — notifications only</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">42.</span>If the internet drops, what should happen?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="G42 Internet loss" value="Store and forward when back"><span>Store the events and send them when it's back</span></label>
+          <label class="opt"><input type="radio" name="G42 Internet loss" value="Trigger the siren locally"><span>Trigger the siren locally — don't wait</span></label>
+          <label class="opt"><input type="radio" name="G42 Internet loss" value="Both"><span>Both</span></label>
+          <label class="opt"><input type="radio" name="G42 Internet loss" value="Don't know"><span>Don't know</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">43.</span>Must it keep working during load-shedding?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="G43 Power backup" value="Yes - UPS required"><span>Yes — UPS required</span></label>
+          <label class="opt"><input type="radio" name="G43 Power backup" value="No"><span>No</span></label>
+          <label class="opt"><input type="radio" name="G43 Power backup" value="Already have backup power"><span>Already have backup power</span></label>
+          <label class="opt"><input type="radio" name="G43 Power backup" value="Don't know"><span>Don't know</span></label>
+        </div>
+      </div>
+
+      <div class="callout">
+        <b>Cost note:</b> WhatsApp business messages are billed per message by Meta. An alert to
+        someone who has not messaged you in the last 24 hours is <b>charged</b>. At high alert
+        volumes this becomes a real monthly cost that has to sit inside your pricing.
+      </div>
+
+      <div class="q">
+        <label class="qlabel" for="q43b">Roughly how many alerts per site per day do you expect?</label>
+        <p class="hint">A guess is fine — it lets us model the running cost.</p>
+        <input type="number" id="q43b" name="G43b Expected alerts per site per day" min="0" placeholder="e.g. 3">
+      </div>
+    </fieldset>
+
+    <!-- ============ H. GUARD PATROL ============ -->
+    <fieldset>
+      <legend>H. Guard patrol monitoring <span class="sectag tag-cost">Shapes cost</span></legend>
+      <p class="why">This answers your question 8 — can a security company put a guard on the
+      system, monitor how often he passes a point, and rotate him off after a 12-hour shift.</p>
+
+      <div class="answer">
+        <b>Our answer: yes, all three.</b> Recognising an enrolled guard, logging each time he
+        passes a defined point, and shift scheduling with automatic rotation are all standard.
+        It is genuinely a <b>separate product module</b> from intrusion detection, with its own
+        screens and reports, so it is priced separately.
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">44.</span>Is guard patrol in scope for phase 1?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="H44 Patrol phase" value="Yes - phase 1"><span>Yes — include it in phase 1</span></label>
+          <label class="opt"><input type="radio" name="H44 Patrol phase" value="Later phase"><span>Later phase — get intrusion working first</span></label>
+          <label class="opt"><input type="radio" name="H44 Patrol phase" value="Not needed"><span>Not needed at all</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="grid2">
+          <div>
+            <label class="qlabel" for="q45a"><span class="qnum">45.</span>How many guards?</label>
+            <input type="number" id="q45a" name="H45a Number of guards" min="0" placeholder="e.g. 4">
+          </div>
+          <div>
+            <label class="qlabel" for="q45b">Patrol points per site?</label>
+            <input type="number" id="q45b" name="H45b Patrol points per site" min="0" placeholder="e.g. 8">
+          </div>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="qlabel" for="q46"><span class="qnum">46.</span>Expected patrol frequency?</label>
+        <select id="q46" name="H46 Patrol frequency">
+          <option value="">Select…</option>
+          <option>Every 30 minutes</option><option>Hourly</option>
+          <option>Every 2 hours</option><option>Variable / random by design</option>
+          <option>Don't know</option>
+        </select>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">47.</span>If a guard misses a checkpoint?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="H47 Missed checkpoint" value="Alert control room immediately"><span>Alert the control room immediately</span></label>
+          <label class="opt"><input type="radio" name="H47 Missed checkpoint" value="Log only, review later"><span>Just log it for review later</span></label>
+          <label class="opt"><input type="radio" name="H47 Missed checkpoint" value="Escalate after several misses"><span>Escalate only after several misses</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">48.</span>Who sees the patrol report?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="checkbox" name="H48 Report visibility" value="Security company only"><span>Security company only</span></label>
+          <label class="opt"><input type="checkbox" name="H48 Report visibility" value="Residents too"><span>Residents too</span></label>
+          <label class="opt"><input type="checkbox" name="H48 Report visibility" value="Body corporate / HOA"><span>Body corporate / HOA</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">49.</span>Will the guards be told they are being monitored?</span>
+        <p class="hint">In South Africa, employee monitoring has labour-law implications. Get it
+        in writing before go-live.</p>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="H49 Guards informed" value="Yes - will be disclosed"><span>Yes</span></label>
+          <label class="opt"><input type="radio" name="H49 Guards informed" value="No"><span>No</span></label>
+          <label class="opt"><input type="radio" name="H49 Guards informed" value="Unsure - need advice"><span>Unsure — need advice</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">50.</span>Shift pattern?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="H50 Shift pattern" value="Strict 12-hour"><span>Strictly 12-hour</span></label>
+          <label class="opt"><input type="radio" name="H50 Shift pattern" value="8-hour"><span>8-hour</span></label>
+          <label class="opt"><input type="radio" name="H50 Shift pattern" value="Variable"><span>Variable</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ============ I. COMMERCIAL ============ -->
+    <fieldset>
+      <legend>I. Commercial model <span class="sectag tag-block">Blocker</span></legend>
+      <p class="why">From your second voice note: ten clients, one security company, each client
+      pays the security company, the security company gets billed, around R30 per client per
+      month, and non-payment shows as a notification.</p>
+
+      <div class="callout">
+        <b>Worth resolving before we build:</b> at R30 per site per month, ten sites is R300 a
+        month in total. That will not cover WhatsApp message costs plus hosting plus support for
+        ten sites. Either the price rises, the site count rises substantially, or the security
+        company carries the infrastructure cost.
+      </div>
+
+      <div class="q">
+        <div class="grid2">
+          <div>
+            <span class="qlabel"><span class="qnum">51.</span>Was R30 per site real or hypothetical?</span>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="I51 Price status" value="Real target"><span>Real target</span></label>
+              <label class="opt"><input type="radio" name="I51 Price status" value="Hypothetical - open to advice"><span>Hypothetical — open to advice</span></label>
+            </div>
+          </div>
+          <div>
+            <label class="qlabel" for="q51b">If different, what is the real monthly price per site? (ZAR)</label>
+            <input type="number" id="q51b" name="I51b Actual monthly price per site ZAR" min="0" placeholder="e.g. 150">
+          </div>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">52.</span>Is there an upfront installation fee?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="I52 Upfront fee" value="Yes"><span>Yes</span></label>
+          <label class="opt"><input type="radio" name="I52 Upfront fee" value="No - subscription only"><span>No — subscription only</span></label>
+          <label class="opt"><input type="radio" name="I52 Upfront fee" value="Undecided"><span>Undecided</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">53.</span>Who buys and owns the hardware?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="I53 Hardware owner" value="You (Mike/Mark)"><span>You</span></label>
+          <label class="opt"><input type="radio" name="I53 Hardware owner" value="The security company"><span>The security company</span></label>
+          <label class="opt"><input type="radio" name="I53 Hardware owner" value="The homeowner"><span>The homeowner</span></label>
+          <label class="opt"><input type="radio" name="I53 Hardware owner" value="Undecided"><span>Undecided</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">54.</span>Who does the physical installation?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="I54 Installer" value="Existing camera installer"><span>The existing camera installer</span></label>
+          <label class="opt"><input type="radio" name="I54 Installer" value="Security company's technicians"><span>The security company's technicians</span></label>
+          <label class="opt"><input type="radio" name="I54 Installer" value="We need to arrange it"><span>We need to arrange it</span></label>
+          <label class="opt"><input type="radio" name="I54 Installer" value="Undecided"><span>Undecided</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">55.</span>Is the security company a reseller or an agent?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="I55 Channel model" value="Reseller - sets own price"><span>Reseller — they set their own price to residents</span></label>
+          <label class="opt"><input type="radio" name="I55 Channel model" value="Agent - fixed price, takes commission"><span>Agent — fixed price, they take commission</span></label>
+          <label class="opt"><input type="radio" name="I55 Channel model" value="Undecided"><span>Undecided</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">56.</span>When a resident stops paying, what actually happens?</span>
+        <p class="hint">Careful — cutting someone's security for non-payment carries liability if
+        a break-in follows.</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="I56 Non-payment" value="Keeps running with a warning"><span>Keeps running, with a warning notice</span></label>
+          <label class="opt"><input type="radio" name="I56 Non-payment" value="Alerts stop, recording continues"><span>Alerts stop, recording continues</span></label>
+          <label class="opt"><input type="radio" name="I56 Non-payment" value="Full shutdown"><span>Full shutdown</span></label>
+          <label class="opt"><input type="radio" name="I56 Non-payment" value="Need legal advice on this"><span>Need legal advice on this</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">57.</span>Who does a resident phone at 2 a.m. when it isn't working?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="I57 Support line" value="You"><span>You</span></label>
+          <label class="opt"><input type="radio" name="I57 Support line" value="The security company"><span>The security company</span></label>
+          <label class="opt"><input type="radio" name="I57 Support line" value="Undecided"><span>Undecided</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="qlabel" for="q58"><span class="qnum">58.</span>What happens if the <b>security company</b> stops paying? Do all ten residents go dark?</label>
+        <textarea id="q58" name="I58 Security company non-payment" placeholder="Your thinking here — this is a real commercial risk"></textarea>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">59.</span>Are you targeting other security companies after this one?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="I59 Growth plan" value="Yes - this is the first of many"><span>Yes — first of many</span></label>
+          <label class="opt"><input type="radio" name="I59 Growth plan" value="No - single customer deal"><span>No — single customer deal</span></label>
+          <label class="opt"><input type="radio" name="I59 Growth plan" value="Depends how this goes"><span>Depends how this one goes</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ============ J. LEGAL ============ -->
+    <fieldset>
+      <legend>J. Legal and privacy <span class="sectag tag-block">Blocker</span></legend>
+      <p class="why">Facial recognition is biometric data. Under POPIA that is "special personal
+      information", with stricter rules than ordinary data. This is not paperwork — it decides
+      what we are legally allowed to build and store.</p>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">60.</span>Do residents know their faces will be stored, and have they consented in writing?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="J60 Consent status" value="Yes - written consent obtained"><span>Yes — written consent already obtained</span></label>
+          <label class="opt"><input type="radio" name="J60 Consent status" value="Verbally, nothing in writing"><span>Verbally, but nothing in writing</span></label>
+          <label class="opt"><input type="radio" name="J60 Consent status" value="Not yet - need a template"><span>Not yet — we need a consent template from you</span></label>
+          <label class="opt"><input type="radio" name="J60 Consent status" value="Hadn't considered it"><span>Hadn't considered it</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">61.</span>Who legally owns the face database?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="J61 Data owner" value="You (Mike/Mark)"><span>You</span></label>
+          <label class="opt"><input type="radio" name="J61 Data owner" value="The security company"><span>The security company</span></label>
+          <label class="opt"><input type="radio" name="J61 Data owner" value="Each homeowner separately"><span>Each homeowner, separately</span></label>
+          <label class="opt"><input type="radio" name="J61 Data owner" value="Don't know"><span>Don't know</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="qlabel" for="q62"><span class="qnum">62.</span>How long may we keep footage and face data?</label>
+        <select id="q62" name="J62 Retention period">
+          <option value="">Select…</option>
+          <option>7 days</option><option>14 days</option><option>30 days</option>
+          <option>90 days</option><option>Indefinitely</option><option>Don't know</option>
+        </select>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">63.</span>Can a resident demand deletion of their face, and who processes it?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="J63 Deletion rights" value="Yes - homeowner processes"><span>Yes — the homeowner processes it</span></label>
+          <label class="opt"><input type="radio" name="J63 Deletion rights" value="Yes - security company processes"><span>Yes — the security company processes it</span></label>
+          <label class="opt"><input type="radio" name="J63 Deletion rights" value="Yes - we process it"><span>Yes — you process it on request</span></label>
+          <label class="opt"><input type="radio" name="J63 Deletion rights" value="Hadn't considered it"><span>Hadn't considered it</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">64.</span>Do any cameras see public road or a neighbour's property?</span>
+        <p class="hint">This changes the legal position materially.</p>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="J64 Public view" value="Yes"><span>Yes</span></label>
+          <label class="opt"><input type="radio" name="J64 Public view" value="No"><span>No</span></label>
+          <label class="opt"><input type="radio" name="J64 Public view" value="Don't know"><span>Don't know</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">65.</span>Will footage ever be handed to SAPS?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="J65 SAPS handover" value="Yes - on request"><span>Yes — on request</span></label>
+          <label class="opt"><input type="radio" name="J65 SAPS handover" value="Yes - but only with a warrant"><span>Yes — but only with a warrant</span></label>
+          <label class="opt"><input type="radio" name="J65 SAPS handover" value="No"><span>No</span></label>
+          <label class="opt"><input type="radio" name="J65 SAPS handover" value="Hadn't considered it"><span>Hadn't considered it</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">66.</span>Has an Information Officer been appointed? (POPIA requires one.)</span>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="J66 Information Officer" value="Yes"><span>Yes</span></label>
+          <label class="opt"><input type="radio" name="J66 Information Officer" value="No"><span>No</span></label>
+          <label class="opt"><input type="radio" name="J66 Information Officer" value="Don't know what that is"><span>Don't know what that is</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">67.</span>Are domestic workers being enrolled with genuine free consent?</span>
+        <p class="hint">Consent given inside an employment relationship is legally weaker. Worth
+        getting right.</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="J67 Staff consent" value="Yes - freely given and documented"><span>Yes — freely given and documented</span></label>
+          <label class="opt"><input type="radio" name="J67 Staff consent" value="Not yet considered"><span>Not yet considered</span></label>
+          <label class="opt"><input type="radio" name="J67 Staff consent" value="No domestic staff involved"><span>No domestic staff involved</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ============ K. SUCCESS ============ -->
+    <fieldset>
+      <legend>K. What "working" means <span class="sectag tag-block">Blocker</span></legend>
+      <p class="why">Without this we cannot tell you when we are finished, and you cannot tell
+      whether you got what you paid for.</p>
+
+      <div class="q">
+        <label class="qlabel" for="q68"><span class="qnum">68.</span>Complete this sentence:</label>
+        <p class="hint">"I will consider this system a success if, after one month, it ______."</p>
+        <textarea id="q68" name="K68 Definition of success" placeholder="I will consider this system a success if, after one month, it…"></textarea>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">69.</span>What accuracy would you accept?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="K69 Accuracy target" value="9 of 10 intruders, under 2 false alarms per week"><span>Catches 9 of 10 real intruders, under 2 false alarms a week</span></label>
+          <label class="opt"><input type="radio" name="K69 Accuracy target" value="8 of 10 intruders, under 5 false alarms per week"><span>Catches 8 of 10, under 5 false alarms a week</span></label>
+          <label class="opt"><input type="radio" name="K69 Accuracy target" value="Must catch essentially all, false alarms acceptable"><span>Must catch essentially all — false alarms acceptable</span></label>
+          <label class="opt"><input type="radio" name="K69 Accuracy target" value="Don't know - advise us"><span>Don't know — advise us</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">70.</span>Is there a pilot site we can install on first?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="K70 Pilot site" value="Yes"><span>Yes</span></label>
+          <label class="opt"><input type="radio" name="K70 Pilot site" value="No - all ten at once"><span>No — all ten at once</span></label>
+          <label class="opt"><input type="radio" name="K70 Pilot site" value="Can arrange one"><span>Can arrange one</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="grid2">
+          <div>
+            <label class="qlabel" for="q71"><span class="qnum">71.</span>Target go-live date?</label>
+            <input type="date" id="q71" name="K71 Target date">
+          </div>
+          <div>
+            <label class="qlabel" for="q71b">Is the deadline driven by anything specific?</label>
+            <input type="text" id="q71b" name="K71b Deadline driver" placeholder="e.g. contract renewal, AGM, season">
+          </div>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="qlabel" for="q72"><span class="qnum">72.</span>Budget range for phase 1?</label>
+        <select id="q72" name="K72 Budget range">
+          <option value="">Select…</option>
+          <option>Under R50 000</option>
+          <option>R50 000 – R150 000</option>
+          <option>R150 000 – R350 000</option>
+          <option>R350 000 – R750 000</option>
+          <option>Over R750 000</option>
+          <option>Prefer to discuss</option>
+        </select>
+      </div>
+
+      <div class="q">
+        <span class="qlabel"><span class="qnum">73.</span>Have you tried a system like this before?</span>
+        <div class="opts inline">
+          <label class="opt"><input type="radio" name="K73 Previous attempts" value="Yes"><span>Yes</span></label>
+          <label class="opt"><input type="radio" name="K73 Previous attempts" value="No"><span>No</span></label>
+        </div>
+        <label class="qlabel" for="q73b" style="margin-top:.7rem">If yes — what went wrong?</label>
+        <textarea id="q73b" name="K73b What went wrong before" placeholder="The more honest, the more useful"></textarea>
+      </div>
+
+      <div class="q">
+        <label class="qlabel" for="q74">Anything else we should know?</label>
+        <textarea id="q74" name="K74 Anything else"></textarea>
+      </div>
+    </fieldset>
+
+    <div class="submitwrap">
+      <span class="submitnote">Only name and email are required — send it even if half-finished.</span>
+      <button type="submit" class="submit gradient-bg">Send my answers</button>
+    </div>
+  </form>
+</main>
+
+<footer>
+  © 2026 Smart AI Solutions · <a href="https://smartaisolutions.co.za">smartaisolutions.co.za</a>
+</footer>
+
+<script>
+(function(){
+  var form = document.getElementById('qform');
+  var KEY = 'sas-cctv-scoping-v1';
+
+  // ---- Theme toggle -------------------------------------------------
+  var btn = document.getElementById('themebtn');
+  var saved = localStorage.getItem(KEY + '-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  btn.addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    if (!cur) next = matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem(KEY + '-theme', next);
+  });
+
+  // ---- Autosave to localStorage -------------------------------------
+  function save(){
+    var data = {};
+    new FormData(form).forEach(function(v, k){
+      if (k.charAt(0) === '_') return;
+      if (data[k]) { if (!Array.isArray(data[k])) data[k] = [data[k]]; data[k].push(v); }
+      else data[k] = v;
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){}
+  }
+
+  function restore(){
+    var raw;
+    try { raw = localStorage.getItem(KEY); } catch(e){ return; }
+    if (!raw) return;
+    var data;
+    try { data = JSON.parse(raw); } catch(e){ return; }
+    Object.keys(data).forEach(function(name){
+      var vals = Array.isArray(data[name]) ? data[name] : [data[name]];
+      var els = form.querySelectorAll('[name="' + CSS.escape(name) + '"]');
+      els.forEach(function(el){
+        if (el.type === 'checkbox' || el.type === 'radio') {
+          if (vals.indexOf(el.value) !== -1) el.checked = true;
+        } else if (vals[0] !== undefined) {
+          el.value = vals[0];
+        }
+      });
+    });
+  }
+
+  // ---- Progress bar --------------------------------------------------
+  var groups = null;
+  function buildGroups(){
+    var names = {};
+    form.querySelectorAll('input,select,textarea').forEach(function(el){
+      if (!el.name || el.name.charAt(0) === '_') return;
+      names[el.name] = true;
+    });
+    groups = Object.keys(names);
+  }
+  function progress(){
+    if (!groups) buildGroups();
+    var done = 0;
+    groups.forEach(function(n){
+      var els = form.querySelectorAll('[name="' + CSS.escape(n) + '"]');
+      var filled = false;
+      els.forEach(function(el){
+        if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked) filled = true; }
+        else if (el.value && el.value.trim() !== '') filled = true;
+      });
+      if (filled) done++;
+    });
+    var pct = groups.length ? Math.round(done / groups.length * 100) : 0;
+    document.getElementById('prog').style.width = pct + '%';
+    document.getElementById('savestate').textContent =
+      '✓ ' + done + ' of ' + groups.length + ' answered — saved automatically in this browser';
+  }
+
+  form.addEventListener('input', function(){ save(); progress(); });
+  form.addEventListener('change', function(){ save(); progress(); });
+  form.addEventListener('submit', function(){ try { localStorage.removeItem(KEY); } catch(e){} });
+
+  document.getElementById('clearbtn').addEventListener('click', function(){
+    if (!confirm('Clear all your saved answers on this device?')) return;
+    try { localStorage.removeItem(KEY); } catch(e){}
+    form.reset();
+    progress();
+  });
+
+  restore();
+  progress();
+})();
+</script>
+</body>
+</html>
